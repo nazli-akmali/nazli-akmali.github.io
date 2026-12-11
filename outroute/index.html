@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outroute — Seyedeh Nazli Akmali</title>
+  <meta name="description" content="A running route planner that generates, compares and explains route options on real OpenStreetMap data, ranked by personal preferences. Product story, spec review and MVP plan.">
+  <meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1A1C" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Outroute: personalised running routes">
+  <meta property="og:description" content="Which routes suit me today? Outroute generates 3–5 genuinely different running routes on real OpenStreetMap data and explains how each one ranks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nazli-akmali.github.io/outroute/">
+  <meta property="og:image" content="https://nazli-akmali.github.io/outroute/images/ranked-results.jpg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233F6B5A'/%3E%3Cpath d='M9 21a7 7 0 0 1 14 0' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    /* Outroute is desktop-first: wide screenshots in a light window frame instead of phone frames. */
+    .shot { margin: 0; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--line); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .hero-shot { position: relative; }
+    .hero-shot .shot.back { width: 88%; }
+    .hero-shot .shot.front { width: 70%; position: absolute; right: 0; bottom: -56px; }
+    .hero { padding-bottom: 120px; }
+    .wide-steps .step { grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+    .wide-steps .step:nth-child(even) { grid-template-columns: 1.2fr 0.8fr; }
+    .decision.wide { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 860px) {
+      .hero-shot .shot.front { position: relative; width: 80%; margin: -28% 0 0 auto; bottom: 0; }
+      .hero { padding-bottom: 56px; }
+    }
+    @media (max-width: 760px) {
+      .wide-steps .step, .wide-steps .step:nth-child(even), .decision.wide { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://nazli-akmali.github.io/">Nazli Akmali <span>/ Outroute</span></a>
+      <nav class="topnav" aria-label="Project">
+        <a href="spec-review/">Spec review</a>
+        <a class="hide-sm" href="mvp-plan/">MVP plan</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Product case study · Working MVP (running)</p>
+          <h1>Outroute</h1>
+          <p class="lead">Find a running route that suits you today, not just the shortest way round.</p>
+          <p class="muted">A map-based web app that generates 3–5 genuinely different routes for a chosen distance and route type, then ranks and explains them by what you care about: crossings, traffic lights, busy roads, climb, surface and greenery. Every metric is computed from real OpenStreetMap data, and missing data is shown as unknown rather than guessed. Pilot region: Heidelberg.</p>
+          <div class="btns">
+            <a class="btn primary" href="spec-review/">Read the spec review
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="mvp-plan/">MVP plan &amp; user flows</a>
+          </div>
+        </div>
+        <div class="hero-shot" aria-hidden="true">
+          <figure class="shot back"><img src="images/ranked-results.jpg" alt="" width="2000" height="1250"></figure>
+          <figure class="shot front"><img src="images/compare-table.jpg" alt="" width="2000" height="1250"></figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap">
+        <dl>
+          <div><dt>My role</dt><dd>Product vision, full product brief, prioritisation into phases, success metrics, UX iteration</dd></div>
+          <div><dt>Approach</dt><dd>AI-assisted spec review and implementation</dd></div>
+          <div><dt>Stage</dt><dd>Running MVP on real data; user validation not yet started</dd></div>
+          <div><dt>Built with</dt><dd>TypeScript, React, MapLibre, Node/Express, OpenStreetMap</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="block" id="problem">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">The problem</p>
+          <h2>Navigation apps find the shortest way. Runners need a suitable one.</h2>
+          <p>Planning a run in a small or medium-sized city usually means scanning a map by hand or repeating the same familiar loop. Navigation tools answer “how do I get from A to B?”, but a run starts and ends at home, has a target distance, and is better with fewer crossings, less traffic and a surface that suits the day. Those characteristics are rarely visible or comparable before setting off.</p>
+          <blockquote class="hypothesis">
+            Given how far I want to go, where I am, my preferences and today’s conditions, which routes suit me best?
+            <footer>The central question from my product brief. It frames Outroute as a pre-activity decision tool, not a fitness tracker.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how-it-works">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">How it works</p>
+          <h2>From “8 km from here” to a route you can explain</h2>
+        </div>
+        <ol class="steps wide-steps">
+          <li class="step">
+            <div class="step-text">
+              <h3>Essential choices first</h3>
+              <p>Pick a start (search, your location or a tap on the map), a distance, and a route type: <em>Loop</em>, <em>Out &amp; back</em> or <em>One-way</em> finishing near a public transport stop. One “Today’s focus” chip covers the most common priorities.</p>
+              <ul>
+                <li>No account and no onboarding</li>
+                <li>Walking is labelled preview, cycling “coming later”</li>
+              </ul>
+            </div>
+            <figure class="shot"><img src="images/search-form.jpg" alt="Search panel: 'Where would you like to go today?' with Running selected, start Bismarckplatz Heidelberg, 8 km, Loop, Best routes, today's focus chips and a 'Find 8 km loops' button next to the map" width="2000" height="1250" loading="lazy"></figure>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3>Today’s preferences, without touching your defaults</h3>
+              <p>Eleven criteria can be weighted from “not important” to “very important”. Changes apply to today’s search unless you choose <em>Save as my default</em>.</p>
+              <ul>
+                <li>Criteria that need data the MVP doesn’t have (shade, wind, crowds, construction) are listed as later phases, not simulated</li>
+              </ul>
+            </div>
+            <figure class="shot"><img src="images/todays-preferences.jpg" alt="Route preferences dialog with sliders for road crossings, traffic lights, turns, major roads, shared bike paths, terrain and surroundings, plus a distance tolerance of ±5%" width="2000" height="1250" loading="lazy"></figure>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3>3–5 genuinely different options</h3>
+              <p>Candidates come from four cost variants (your preferences, quiet, green, flat) and several compass bearings. Routes sharing more than 60% of their length with a better one are dropped, so the options really differ.</p>
+              <ul>
+                <li>Each card states its strength and its main warning in plain language</li>
+                <li>Weather at departure is shown, and labelled as not used for ranking yet</li>
+              </ul>
+            </div>
+            <figure class="shot"><img src="images/ranked-results.jpg" alt="Results for an 8 km loop from Bismarckplatz: five routes drawn on the map, the first card 'Forest trail loop' with 80% preference match, 8.19 km, 312 m climb, 2 lights, 7 crossings" width="2000" height="1250" loading="lazy"></figure>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3>Compare without going back</h3>
+              <p>A compare table puts all options side by side, with the best value in each row in bold. Tapping a number selects that route on the map.</p>
+            </div>
+            <figure class="shot"><img src="images/compare-table.jpg" alt="Compare table of five routes with rows for match, distance, climb, traffic lights, crossings, major roads, car-free share, green share, paved share, unknown surface and turns" width="2000" height="1250" loading="lazy"></figure>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3>Inspect the route, then see why it ranked</h3>
+              <p>Details link the elevation profile to the map and highlight steep, gravel, unlit or busy sections. “Why this ranking” breaks the preference match down per criterion and weight, and <em>Refine</em> re-runs the search with one priority raised.</p>
+              <ul>
+                <li>GPX export, saved routes, history and “mark completed”</li>
+                <li>Lighting is shown as mapped, never as a safety judgement</li>
+              </ul>
+            </div>
+            <figure class="shot"><img src="images/ranking-breakdown.jpg" alt="Route details: 'Why this ranking' lists distance match, crossings, traffic lights, major-road exposure, flatness, greenery, turns and retracing with their weights; steep sections are highlighted in red on the map" width="2000" height="1250" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="decisions">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">Key decisions</p>
+          <h2>A route metric is only useful if it’s defined and honest</h2>
+          <p>Before building, the brief was reviewed for gaps that would make metrics ambiguous or misleading. The <a href="spec-review/">spec review</a> lists all 16 and how each was resolved.</p>
+        </div>
+        <div class="decision wide">
+          <figure class="shot"><img src="images/route-details.jpg" alt="Route details with distance +2.4% vs requested, 312 m climb, 2 traffic lights, 7 crossings (4 mapped, about 3 estimated), an elevation profile and map layer toggles" width="2000" height="1250" loading="lazy"></figure>
+          <div class="changes">
+            <div class="change">
+              <div class="from">“Road crossings” as a single count</div>
+              <div class="to">Mapped crossings plus estimated ones, shown separately</div>
+              <p class="why">OpenStreetMap only tags some crossings. One number would hide how much is estimated.</p>
+            </div>
+            <div class="change">
+              <div class="from">Major-road exposure from the path’s own tag</div>
+              <div class="to">The busiest road within 20 m running alongside</div>
+              <p class="why">In Germany, sidewalks are often mapped separately, so a “car-free” footway can run next to a four-lane road.</p>
+            </div>
+            <div class="change">
+              <div class="from">An overall score</div>
+              <div class="to">A defined preference match % with a per-criterion breakdown</div>
+              <p class="why">An unexplained score asks for trust. A weighted average you can inspect earns it.</p>
+            </div>
+            <div class="change">
+              <div class="from">Weather influencing the ranking</div>
+              <div class="to">Shown for planning, labelled “not used for ranking yet”</div>
+              <p class="why">How conditions should change weights isn’t defined yet. It moved to a later phase rather than being guessed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="status">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">Where it stands</p>
+          <h2>The core running experience works on real data. Its value is still to be tested.</h2>
+          <p>Phase 1 of the plan is built, with parts of phase 2 pulled forward: persistent vs today’s preferences, Explore new routes, history and feedback. Later phases are labelled in the interface and never simulated.</p>
+        </div>
+        <div class="status">
+          <div class="card">
+            <h3>Working now</h3>
+            <ul>
+              <li>Loop, Out &amp; back and One-way routes on real OpenStreetMap data, elevation and weather</li>
+              <li>Ranked, explained alternatives, a compare table, refine shortcuts and GPX export</li>
+              <li>Saved routes, history, “mark completed” and optional feedback, stored on the device</li>
+              <li>Usage events (search, select, save, complete, time to select) logged locally, so the success metrics can be computed later</li>
+            </ul>
+          </div>
+          <div class="card open">
+            <h3>What I’d validate next</h3>
+            <ul>
+              <li>Route selection rate: how often a search ends with a chosen route</li>
+              <li>Time to select, compared with planning a run on a map by hand</li>
+              <li>Completion rate and post-run satisfaction for chosen routes</li>
+              <li>Whether the explanations change which route people pick</li>
+              <li>Repeat use, and how often data gaps (surface, crossings) cause surprises on the run</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:24px">No user research, usage numbers or outcomes are claimed. The first search in a new area can take a minute or more while map data downloads from public servers; cached areas answer in about a second. Lighting and surface show what is mapped, not current conditions or personal safety.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>The thinking behind it</h2>
+          <p>How the original brief was tightened before building, and how the MVP was split into phases.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="spec-review/">Read the spec review</a>
+          <a class="btn" href="mvp-plan/">MVP plan &amp; user flows</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Created by <strong>Seyedeh Nazli Akmali</strong> as a personal product management portfolio project, with AI-assisted implementation. Map data © OpenStreetMap contributors.</span>
+      <span><a href="https://nazli-akmali.github.io/">Portfolio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const bar = document.querySelector('.topbar');
+    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  </script>
+</body>
+</html>

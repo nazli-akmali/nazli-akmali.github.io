@@ -15,6 +15,18 @@
 
 window.PROJECTS = [
   {
+    title: "Outroute",
+    summary: {
+      en: "A running route planner that answers “which routes suit me today?”. It generates 3–5 genuinely different routes on real OpenStreetMap data for a chosen distance and route type, then ranks and explains them by crossings, busy roads, climb, surface and greenery.",
+      de: "Ein Laufrouten-Planer, der die Frage beantwortet: „Welche Routen passen heute zu mir?“. Er erzeugt auf echten OpenStreetMap-Daten 3–5 wirklich unterschiedliche Routen für Distanz und Routentyp und bewertet und erklärt sie nach Querungen, Hauptstraßen, Höhenmetern, Untergrund und Grünanteil.",
+    },
+    tags: ["Product discovery", "TypeScript", "OpenStreetMap"],
+    status: { en: "MVP", de: "MVP" },
+    page: "https://nazli-akmali.github.io/outroute/",
+    caseStudy: "https://nazli-akmali.github.io/outroute/spec-review/",
+    image: "https://nazli-akmali.github.io/outroute/images/ranked-results.jpg",
+  },
+  {
     title: "Wardrobe Assistant",
     summary: {
       en: "Pick an outfit for your day from the clothes you already own. It combines your wardrobe, your plans and the weather for the hours you're out, and suggests up to three outfits, each with the reasoning behind it.",
