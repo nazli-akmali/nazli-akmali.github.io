@@ -20,7 +20,7 @@ window.PROJECTS = [
       en: "A running route planner that answers “which routes suit me today?”. It generates 3–5 genuinely different routes on real OpenStreetMap data for a chosen distance and route type, then ranks and explains them by crossings, busy roads, climb, surface and greenery.",
       de: "Ein Laufrouten-Planer, der die Frage beantwortet: „Welche Routen passen heute zu mir?“. Er erzeugt auf echten OpenStreetMap-Daten 3–5 wirklich unterschiedliche Routen für Distanz und Routentyp und bewertet und erklärt sie nach Querungen, Hauptstraßen, Höhenmetern, Untergrund und Grünanteil.",
     },
-    tags: ["Product discovery", "TypeScript", "OpenStreetMap"],
+    tags: ["Product discovery", "Claude Code", "TypeScript", "OpenStreetMap"],
     status: { en: "MVP", de: "MVP" },
     page: "https://nazli-akmali.github.io/outroute/",
     caseStudy: "https://nazli-akmali.github.io/outroute/spec-review/",
